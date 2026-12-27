@@ -3,72 +3,324 @@
     {
       "id": "ms-cuisine",
       "nom": "MS Cuisine",
-      "reel": "Cuisine (interrupteur, a identifier)"
+      "reel": "Cuisine (interrupteur, a identifier)",
+      "type": "lumiere",
+      "regle": "sans-miroir-nom-ambigu"
     },
     {
       "id": "ms-salle-a-manger",
       "nom": "MS Salle a manger",
-      "reel": "Salle a manger - Cuisine"
+      "reel": "Salle a manger - Cuisine",
+      "type": "lumiere",
+      "regle": "apprentissage-etat-seulement"
     },
     {
       "id": "ms-toilettes",
       "nom": "MS Toilettes",
-      "reel": "toilettes - Toilettes"
+      "reel": "toilettes - Toilettes",
+      "type": "lumiere",
+      "regle": "apprentissage-etat-seulement"
     },
     {
       "id": "ms-canape",
       "nom": "MS Canape",
-      "reel": "canapé - Salon"
+      "reel": "canapé - Salon",
+      "type": "lumiere",
+      "regle": "apprentissage-etat-seulement"
     },
     {
       "id": "ms-jardin",
       "nom": "MS Jardin",
-      "reel": "Jardin - Jardin"
+      "reel": "Jardin - Jardin",
+      "type": "lumiere",
+      "regle": "apprentissage-etat-seulement"
+    },
+    {
+      "id": "ms-eclairages-salon",
+      "nom": "MS Eclairages salon",
+      "reel": "Éclairages - Salon",
+      "type": "lumiere",
+      "regle": "apprentissage-etat-seulement"
+    },
+    {
+      "id": "ms-eclairages-salle-de-jeu",
+      "nom": "MS Eclairages salle de jeu",
+      "reel": "Éclairages - Salle de jeu",
+      "type": "lumiere",
+      "regle": "apprentissage-etat-seulement"
+    },
+    {
+      "id": "ms-prise-terrasse",
+      "nom": "MS Prise terrasse",
+      "reel": "prise terrasse - Jardin",
+      "type": "prise",
+      "regle": "apprentissage-etat-seulement"
+    },
+    {
+      "id": "ms-salle-de-bain-enfants",
+      "nom": "MS Salle de bain enfants",
+      "reel": "Salle de Bain enfants - Salle de bain",
+      "type": "lumiere",
+      "regle": "etat-seulement-interdit-controle-annonce"
     },
     {
       "id": "ms-elisa-tv",
       "nom": "MS Elisa tv",
-      "reel": "Elisa tv - Salle de jeu"
+      "reel": "Elisa tv - Salle de jeu",
+      "type": "tv",
+      "regle": "apprentissage-etat-seulement"
+    },
+    {
+      "id": "ms-tv-xiaomi-cuisine",
+      "nom": "MS TV Xiaomi cuisine",
+      "reel": "Boîtier TV Xiaomi - Cuisine",
+      "type": "tv",
+      "regle": "apprentissage-etat-seulement"
+    },
+    {
+      "id": "ms-tv-xiaomi-salon",
+      "nom": "MS TV Xiaomi salon",
+      "reel": "Boîtier TV Xiaomi - Salon",
+      "type": "tv",
+      "regle": "apprentissage-etat-seulement"
+    },
+    {
+      "id": "ms-projecteurs",
+      "nom": "MS Projecteurs",
+      "reel": "Projecteurs - Cuisine",
+      "type": "tv",
+      "regle": "apprentissage-etat-seulement"
+    },
+    {
+      "id": "ms-tv-etage",
+      "nom": "MS TV etage",
+      "reel": "Téléviseur Etage 1 - Etage 1",
+      "type": "tv",
+      "regle": "etat-seulement-jamais-coupee"
+    },
+    {
+      "id": "ms-tv-chambre-parentale",
+      "nom": "MS TV chambre parentale",
+      "reel": "Chambre parentale - Chambre parentale",
+      "type": "tv",
+      "regle": "apprentissage-etat-seulement"
+    },
+    {
+      "id": "ms-salon-tv",
+      "nom": "MS Salon TV",
+      "reel": "Salon - Salon",
+      "type": "tv",
+      "regle": "apprentissage-etat-seulement"
     },
     {
       "id": "ms-xbox-salon",
       "nom": "MS Xbox salon",
-      "reel": "xbox x - Salon"
+      "reel": "xbox x - Salon",
+      "type": "console",
+      "regle": "apprentissage-etat-seulement"
     },
     {
       "id": "ms-xbox-jeu",
       "nom": "MS Xbox jeu",
-      "reel": "Xbox - Salle de jeu"
+      "reel": "Xbox - Salle de jeu",
+      "type": "console",
+      "regle": "apprentissage-etat-seulement"
+    },
+    {
+      "id": "ms-chaudiere",
+      "nom": "MS Chaudiere",
+      "reel": "chaudiere - Garage",
+      "type": "thermostat",
+      "regle": "apprentissage-etat-seulement"
+    },
+    {
+      "id": "ms-chaudiere-consigne-21",
+      "nom": "MS Chaudiere consigne 21",
+      "reel": "chaudiere - Garage",
+      "type": "thermostat",
+      "regle": "apprentissage-etat-seulement"
+    },
+    {
+      "id": "ms-roberta",
+      "nom": "MS Roberta",
+      "reel": "Roberta - Cuisine",
+      "type": "robot",
+      "regle": "apprentissage-etat-seulement"
+    },
+    {
+      "id": "ms-luna",
+      "nom": "MS Luna",
+      "reel": "Luna - Couloir",
+      "type": "robot",
+      "regle": "apprentissage-etat-seulement"
+    },
+    {
+      "id": "ms-robot-couloir",
+      "nom": "MS Robot couloir",
+      "reel": "couloir - Couloir",
+      "type": "robot",
+      "regle": "apprentissage-etat-seulement"
+    },
+    {
+      "id": "ms-sonnette-en-ligne",
+      "nom": "MS Sonnette en ligne",
+      "reel": "Porte d'entrée - Entrée",
+      "type": "sonnette",
+      "regle": "apprentissage-etat-seulement"
+    },
+    {
+      "id": "ms-camera-devant-en-ligne",
+      "nom": "MS Camera devant en ligne",
+      "reel": "Devant - Allée",
+      "type": "camera",
+      "regle": "apprentissage-etat-seulement"
+    },
+    {
+      "id": "ms-enceinte-salle-de-bain-en-ligne",
+      "nom": "MS Enceinte salle de bain en ligne",
+      "reel": "Salle de bain - Salle de bain",
+      "type": "enceinte",
+      "regle": "apprentissage-etat-seulement"
+    },
+    {
+      "id": "ms-prise-viktor",
+      "nom": "MS Prise Viktor",
+      "reel": "Prise viktor - Chambre Viktor",
+      "type": "prise",
+      "regle": "etat-seulement-interdit-controle-annonce"
     },
     {
       "id": "ms-alarme-armee",
       "nom": "MS Alarme armee",
-      "reel": null
+      "reel": null,
+      "type": "etat-maisonscope",
+      "regle": "apprentissage-etat-seulement"
     },
     {
       "id": "ms-enfants-presents",
       "nom": "MS Enfants presents",
-      "reel": null
+      "reel": null,
+      "type": "etat-maisonscope",
+      "regle": "apprentissage-etat-seulement"
     },
     {
       "id": "ms-maison-occupee",
       "nom": "MS Maison occupee",
-      "reel": null
+      "reel": null,
+      "type": "etat-maisonscope",
+      "regle": "apprentissage-etat-seulement"
     },
     {
       "id": "ms-mode-nuit",
       "nom": "MS Mode nuit",
-      "reel": null
+      "reel": null,
+      "type": "etat-maisonscope",
+      "regle": "apprentissage-etat-seulement"
     },
     {
       "id": "ms-sonnette",
       "nom": "MS Sonnette",
-      "reel": null
+      "reel": null,
+      "type": "sonnette",
+      "regle": "evenement-seulement-aucun-starter-google-compatible"
     },
     {
       "id": "ms-ia-apprentissage",
       "nom": "MS IA apprentissage",
-      "reel": null
+      "reel": null,
+      "type": "etat-maisonscope",
+      "regle": "apprentissage-etat-seulement"
+    },
+    {
+      "id": "ms-temp-alexetseb-sup19",
+      "nom": "MS Temp Alexetseb sup19",
+      "reel": "Alexetseb - Étage 2",
+      "type": "thermometre-seuil",
+      "regle": "apprentissage-etat-seulement"
+    },
+    {
+      "id": "ms-temp-alexetseb-sup20",
+      "nom": "MS Temp Alexetseb sup20",
+      "reel": "Alexetseb - Étage 2",
+      "type": "thermometre-seuil",
+      "regle": "apprentissage-etat-seulement"
+    },
+    {
+      "id": "ms-temp-alexetseb-sup21",
+      "nom": "MS Temp Alexetseb sup21",
+      "reel": "Alexetseb - Étage 2",
+      "type": "thermometre-seuil",
+      "regle": "apprentissage-etat-seulement"
+    },
+    {
+      "id": "ms-temp-alexetseb-sup22",
+      "nom": "MS Temp Alexetseb sup22",
+      "reel": "Alexetseb - Étage 2",
+      "type": "thermometre-seuil",
+      "regle": "apprentissage-etat-seulement"
+    },
+    {
+      "id": "ms-temp-couloir-sup19",
+      "nom": "MS Temp Couloir sup19",
+      "reel": "thermomètre - Couloir",
+      "type": "thermometre-seuil",
+      "regle": "apprentissage-etat-seulement"
+    },
+    {
+      "id": "ms-temp-couloir-sup20",
+      "nom": "MS Temp Couloir sup20",
+      "reel": "thermomètre - Couloir",
+      "type": "thermometre-seuil",
+      "regle": "apprentissage-etat-seulement"
+    },
+    {
+      "id": "ms-temp-couloir-sup21",
+      "nom": "MS Temp Couloir sup21",
+      "reel": "thermomètre - Couloir",
+      "type": "thermometre-seuil",
+      "regle": "apprentissage-etat-seulement"
+    },
+    {
+      "id": "ms-temp-couloir-sup22",
+      "nom": "MS Temp Couloir sup22",
+      "reel": "thermomètre - Couloir",
+      "type": "thermometre-seuil",
+      "regle": "apprentissage-etat-seulement"
+    },
+    {
+      "id": "ms-temp-viktor-sup17",
+      "nom": "MS Temp Viktor sup17",
+      "reel": "Viktor - Chambre Viktor",
+      "type": "thermometre-seuil",
+      "regle": "etat-seulement-interdit-controle-annonce"
+    },
+    {
+      "id": "ms-temp-viktor-sup18",
+      "nom": "MS Temp Viktor sup18",
+      "reel": "Viktor - Chambre Viktor",
+      "type": "thermometre-seuil",
+      "regle": "etat-seulement-interdit-controle-annonce"
+    },
+    {
+      "id": "ms-temp-viktor-sup19",
+      "nom": "MS Temp Viktor sup19",
+      "reel": "Viktor - Chambre Viktor",
+      "type": "thermometre-seuil",
+      "regle": "etat-seulement-interdit-controle-annonce"
+    },
+    {
+      "id": "ms-temp-viktor-sup20",
+      "nom": "MS Temp Viktor sup20",
+      "reel": "Viktor - Chambre Viktor",
+      "type": "thermometre-seuil",
+      "regle": "etat-seulement-interdit-controle-annonce"
+    },
+    {
+      "id": "ms-temp-viktor-sup21",
+      "nom": "MS Temp Viktor sup21",
+      "reel": "Viktor - Chambre Viktor",
+      "type": "thermometre-seuil",
+      "regle": "etat-seulement-interdit-controle-annonce"
     }
   ]
 }
