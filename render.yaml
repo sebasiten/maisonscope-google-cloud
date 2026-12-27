@@ -3,6 +3,7 @@ services:
     name: maisonscope-google
     env: docker
     plan: free
+    region: frankfurt
     envVars:
       - key: GOOGLE_OAUTH_CLIENT_ID
         sync: false
