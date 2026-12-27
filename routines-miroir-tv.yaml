@@ -1,0 +1,202 @@
+metadata:
+  name: "MaisonScope miroirs TV consoles"
+  description: "Apprentissage 1 mois : reel -> MS seulement, TV etage jamais coupee, aucune decision"
+automations:
+  # MS Elisa tv reel ON -> MS ON (etat seulement)
+  - starters:
+      - type: device.state.OnOff
+        device: Elisa tv - Salle de jeu
+        state: on
+        is: true
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - MS Elisa tv - MaisonScope
+        on: true
+  # MS Elisa tv reel OFF -> MS OFF (etat seulement)
+  - starters:
+      - type: device.state.OnOff
+        device: Elisa tv - Salle de jeu
+        state: on
+        is: false
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - MS Elisa tv - MaisonScope
+        on: false
+  # MS TV Xiaomi cuisine reel ON -> MS ON (etat seulement)
+  - starters:
+      - type: device.state.OnOff
+        device: Boîtier TV Xiaomi - Cuisine
+        state: on
+        is: true
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - MS TV Xiaomi cuisine - MaisonScope
+        on: true
+  # MS TV Xiaomi cuisine reel OFF -> MS OFF (etat seulement)
+  - starters:
+      - type: device.state.OnOff
+        device: Boîtier TV Xiaomi - Cuisine
+        state: on
+        is: false
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - MS TV Xiaomi cuisine - MaisonScope
+        on: false
+  # MS TV Xiaomi salon reel ON -> MS ON (etat seulement)
+  - starters:
+      - type: device.state.OnOff
+        device: Boîtier TV Xiaomi - Salon
+        state: on
+        is: true
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - MS TV Xiaomi salon - MaisonScope
+        on: true
+  # MS TV Xiaomi salon reel OFF -> MS OFF (etat seulement)
+  - starters:
+      - type: device.state.OnOff
+        device: Boîtier TV Xiaomi - Salon
+        state: on
+        is: false
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - MS TV Xiaomi salon - MaisonScope
+        on: false
+  # MS Projecteurs reel ON -> MS ON (etat seulement)
+  - starters:
+      - type: device.state.OnOff
+        device: Projecteurs - Cuisine
+        state: on
+        is: true
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - MS Projecteurs - MaisonScope
+        on: true
+  # MS Projecteurs reel OFF -> MS OFF (etat seulement)
+  - starters:
+      - type: device.state.OnOff
+        device: Projecteurs - Cuisine
+        state: on
+        is: false
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - MS Projecteurs - MaisonScope
+        on: false
+  # MS TV etage reel ON -> MS ON (etat seulement)
+  - starters:
+      - type: device.state.OnOff
+        device: Téléviseur Etage 1 - Etage 1
+        state: on
+        is: true
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - MS TV etage - MaisonScope
+        on: true
+  # MS TV etage reel OFF -> MS OFF (etat seulement)
+  - starters:
+      - type: device.state.OnOff
+        device: Téléviseur Etage 1 - Etage 1
+        state: on
+        is: false
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - MS TV etage - MaisonScope
+        on: false
+  # MS TV chambre parentale reel ON -> MS ON (etat seulement)
+  - starters:
+      - type: device.state.OnOff
+        device: Chambre parentale - Chambre parentale
+        state: on
+        is: true
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - MS TV chambre parentale - MaisonScope
+        on: true
+  # MS TV chambre parentale reel OFF -> MS OFF (etat seulement)
+  - starters:
+      - type: device.state.OnOff
+        device: Chambre parentale - Chambre parentale
+        state: on
+        is: false
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - MS TV chambre parentale - MaisonScope
+        on: false
+  # MS Salon TV reel ON -> MS ON (etat seulement)
+  - starters:
+      - type: device.state.OnOff
+        device: Salon - Salon
+        state: on
+        is: true
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - MS Salon TV - MaisonScope
+        on: true
+  # MS Salon TV reel OFF -> MS OFF (etat seulement)
+  - starters:
+      - type: device.state.OnOff
+        device: Salon - Salon
+        state: on
+        is: false
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - MS Salon TV - MaisonScope
+        on: false
+  # MS Xbox salon reel ON -> MS ON (etat seulement)
+  - starters:
+      - type: device.state.OnOff
+        device: xbox x - Salon
+        state: on
+        is: true
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - MS Xbox salon - MaisonScope
+        on: true
+  # MS Xbox salon reel OFF -> MS OFF (etat seulement)
+  - starters:
+      - type: device.state.OnOff
+        device: xbox x - Salon
+        state: on
+        is: false
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - MS Xbox salon - MaisonScope
+        on: false
+  # MS Xbox jeu reel ON -> MS ON (etat seulement)
+  - starters:
+      - type: device.state.OnOff
+        device: Xbox - Salle de jeu
+        state: on
+        is: true
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - MS Xbox jeu - MaisonScope
+        on: true
+  # MS Xbox jeu reel OFF -> MS OFF (etat seulement)
+  - starters:
+      - type: device.state.OnOff
+        device: Xbox - Salle de jeu
+        state: on
+        is: false
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - MS Xbox jeu - MaisonScope
+        on: false

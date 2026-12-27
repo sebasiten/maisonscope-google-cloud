@@ -1,0 +1,312 @@
+metadata:
+  name: "MaisonScope miroirs temperatures"
+  description: "Apprentissage 1 mois : seuils thermometres et consigne chaudiere -> MS seulement, aucune annonce, aucun controle Viktor"
+automations:
+  # MS Temp Alexetseb sup19 temperature > 19C -> MS ON (etat seulement, aucune annonce)
+  - starters:
+      - type: device.state.TemperatureSetting
+        device: Alexetseb - Étage 2
+        state: thermostatTemperatureAmbient
+        greaterThan: 19C
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - MS Temp Alexetseb sup19 - MaisonScope
+        on: true
+  # MS Temp Alexetseb sup19 temperature < 19C -> MS OFF (etat seulement, aucune annonce)
+  - starters:
+      - type: device.state.TemperatureSetting
+        device: Alexetseb - Étage 2
+        state: thermostatTemperatureAmbient
+        lessThan: 19C
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - MS Temp Alexetseb sup19 - MaisonScope
+        on: false
+  # MS Temp Alexetseb sup20 temperature > 20C -> MS ON (etat seulement, aucune annonce)
+  - starters:
+      - type: device.state.TemperatureSetting
+        device: Alexetseb - Étage 2
+        state: thermostatTemperatureAmbient
+        greaterThan: 20C
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - MS Temp Alexetseb sup20 - MaisonScope
+        on: true
+  # MS Temp Alexetseb sup20 temperature < 20C -> MS OFF (etat seulement, aucune annonce)
+  - starters:
+      - type: device.state.TemperatureSetting
+        device: Alexetseb - Étage 2
+        state: thermostatTemperatureAmbient
+        lessThan: 20C
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - MS Temp Alexetseb sup20 - MaisonScope
+        on: false
+  # MS Temp Alexetseb sup21 temperature > 21C -> MS ON (etat seulement, aucune annonce)
+  - starters:
+      - type: device.state.TemperatureSetting
+        device: Alexetseb - Étage 2
+        state: thermostatTemperatureAmbient
+        greaterThan: 21C
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - MS Temp Alexetseb sup21 - MaisonScope
+        on: true
+  # MS Temp Alexetseb sup21 temperature < 21C -> MS OFF (etat seulement, aucune annonce)
+  - starters:
+      - type: device.state.TemperatureSetting
+        device: Alexetseb - Étage 2
+        state: thermostatTemperatureAmbient
+        lessThan: 21C
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - MS Temp Alexetseb sup21 - MaisonScope
+        on: false
+  # MS Temp Alexetseb sup22 temperature > 22C -> MS ON (etat seulement, aucune annonce)
+  - starters:
+      - type: device.state.TemperatureSetting
+        device: Alexetseb - Étage 2
+        state: thermostatTemperatureAmbient
+        greaterThan: 22C
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - MS Temp Alexetseb sup22 - MaisonScope
+        on: true
+  # MS Temp Alexetseb sup22 temperature < 22C -> MS OFF (etat seulement, aucune annonce)
+  - starters:
+      - type: device.state.TemperatureSetting
+        device: Alexetseb - Étage 2
+        state: thermostatTemperatureAmbient
+        lessThan: 22C
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - MS Temp Alexetseb sup22 - MaisonScope
+        on: false
+  # MS Temp Couloir sup19 temperature > 19C -> MS ON (etat seulement, aucune annonce)
+  - starters:
+      - type: device.state.TemperatureSetting
+        device: thermomètre - Couloir
+        state: thermostatTemperatureAmbient
+        greaterThan: 19C
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - MS Temp Couloir sup19 - MaisonScope
+        on: true
+  # MS Temp Couloir sup19 temperature < 19C -> MS OFF (etat seulement, aucune annonce)
+  - starters:
+      - type: device.state.TemperatureSetting
+        device: thermomètre - Couloir
+        state: thermostatTemperatureAmbient
+        lessThan: 19C
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - MS Temp Couloir sup19 - MaisonScope
+        on: false
+  # MS Temp Couloir sup20 temperature > 20C -> MS ON (etat seulement, aucune annonce)
+  - starters:
+      - type: device.state.TemperatureSetting
+        device: thermomètre - Couloir
+        state: thermostatTemperatureAmbient
+        greaterThan: 20C
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - MS Temp Couloir sup20 - MaisonScope
+        on: true
+  # MS Temp Couloir sup20 temperature < 20C -> MS OFF (etat seulement, aucune annonce)
+  - starters:
+      - type: device.state.TemperatureSetting
+        device: thermomètre - Couloir
+        state: thermostatTemperatureAmbient
+        lessThan: 20C
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - MS Temp Couloir sup20 - MaisonScope
+        on: false
+  # MS Temp Couloir sup21 temperature > 21C -> MS ON (etat seulement, aucune annonce)
+  - starters:
+      - type: device.state.TemperatureSetting
+        device: thermomètre - Couloir
+        state: thermostatTemperatureAmbient
+        greaterThan: 21C
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - MS Temp Couloir sup21 - MaisonScope
+        on: true
+  # MS Temp Couloir sup21 temperature < 21C -> MS OFF (etat seulement, aucune annonce)
+  - starters:
+      - type: device.state.TemperatureSetting
+        device: thermomètre - Couloir
+        state: thermostatTemperatureAmbient
+        lessThan: 21C
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - MS Temp Couloir sup21 - MaisonScope
+        on: false
+  # MS Temp Couloir sup22 temperature > 22C -> MS ON (etat seulement, aucune annonce)
+  - starters:
+      - type: device.state.TemperatureSetting
+        device: thermomètre - Couloir
+        state: thermostatTemperatureAmbient
+        greaterThan: 22C
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - MS Temp Couloir sup22 - MaisonScope
+        on: true
+  # MS Temp Couloir sup22 temperature < 22C -> MS OFF (etat seulement, aucune annonce)
+  - starters:
+      - type: device.state.TemperatureSetting
+        device: thermomètre - Couloir
+        state: thermostatTemperatureAmbient
+        lessThan: 22C
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - MS Temp Couloir sup22 - MaisonScope
+        on: false
+  # MS Temp Viktor sup17 temperature > 17C -> MS ON (etat seulement, aucune annonce)
+  - starters:
+      - type: device.state.TemperatureSetting
+        device: Viktor - Chambre Viktor
+        state: thermostatTemperatureAmbient
+        greaterThan: 17C
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - MS Temp Viktor sup17 - MaisonScope
+        on: true
+  # MS Temp Viktor sup17 temperature < 17C -> MS OFF (etat seulement, aucune annonce)
+  - starters:
+      - type: device.state.TemperatureSetting
+        device: Viktor - Chambre Viktor
+        state: thermostatTemperatureAmbient
+        lessThan: 17C
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - MS Temp Viktor sup17 - MaisonScope
+        on: false
+  # MS Temp Viktor sup18 temperature > 18C -> MS ON (etat seulement, aucune annonce)
+  - starters:
+      - type: device.state.TemperatureSetting
+        device: Viktor - Chambre Viktor
+        state: thermostatTemperatureAmbient
+        greaterThan: 18C
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - MS Temp Viktor sup18 - MaisonScope
+        on: true
+  # MS Temp Viktor sup18 temperature < 18C -> MS OFF (etat seulement, aucune annonce)
+  - starters:
+      - type: device.state.TemperatureSetting
+        device: Viktor - Chambre Viktor
+        state: thermostatTemperatureAmbient
+        lessThan: 18C
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - MS Temp Viktor sup18 - MaisonScope
+        on: false
+  # MS Temp Viktor sup19 temperature > 19C -> MS ON (etat seulement, aucune annonce)
+  - starters:
+      - type: device.state.TemperatureSetting
+        device: Viktor - Chambre Viktor
+        state: thermostatTemperatureAmbient
+        greaterThan: 19C
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - MS Temp Viktor sup19 - MaisonScope
+        on: true
+  # MS Temp Viktor sup19 temperature < 19C -> MS OFF (etat seulement, aucune annonce)
+  - starters:
+      - type: device.state.TemperatureSetting
+        device: Viktor - Chambre Viktor
+        state: thermostatTemperatureAmbient
+        lessThan: 19C
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - MS Temp Viktor sup19 - MaisonScope
+        on: false
+  # MS Temp Viktor sup20 temperature > 20C -> MS ON (etat seulement, aucune annonce)
+  - starters:
+      - type: device.state.TemperatureSetting
+        device: Viktor - Chambre Viktor
+        state: thermostatTemperatureAmbient
+        greaterThan: 20C
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - MS Temp Viktor sup20 - MaisonScope
+        on: true
+  # MS Temp Viktor sup20 temperature < 20C -> MS OFF (etat seulement, aucune annonce)
+  - starters:
+      - type: device.state.TemperatureSetting
+        device: Viktor - Chambre Viktor
+        state: thermostatTemperatureAmbient
+        lessThan: 20C
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - MS Temp Viktor sup20 - MaisonScope
+        on: false
+  # MS Temp Viktor sup21 temperature > 21C -> MS ON (etat seulement, aucune annonce)
+  - starters:
+      - type: device.state.TemperatureSetting
+        device: Viktor - Chambre Viktor
+        state: thermostatTemperatureAmbient
+        greaterThan: 21C
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - MS Temp Viktor sup21 - MaisonScope
+        on: true
+  # MS Temp Viktor sup21 temperature < 21C -> MS OFF (etat seulement, aucune annonce)
+  - starters:
+      - type: device.state.TemperatureSetting
+        device: Viktor - Chambre Viktor
+        state: thermostatTemperatureAmbient
+        lessThan: 21C
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - MS Temp Viktor sup21 - MaisonScope
+        on: false
+  # MS Chaudiere consigne > 20.5C -> MS ON (etat seulement)
+  - starters:
+      - type: device.state.TemperatureSetting
+        device: chaudiere - Garage
+        state: thermostatTemperatureSetpoint
+        greaterThan: 20.5C
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - MS Chaudiere consigne 21 - MaisonScope
+        on: true
+  # MS Chaudiere consigne < 20.5C -> MS OFF (etat seulement)
+  - starters:
+      - type: device.state.TemperatureSetting
+        device: chaudiere - Garage
+        state: thermostatTemperatureSetpoint
+        lessThan: 20.5C
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - MS Chaudiere consigne 21 - MaisonScope
+        on: false

@@ -1,0 +1,136 @@
+metadata:
+  name: "MaisonScope miroirs robots sonnette"
+  description: "Apprentissage 1 mois : robots en marche et appareils en ligne -> MS seulement, aucune annonce"
+automations:
+  # MS Roberta en marche -> MS ON (etat seulement)
+  - starters:
+      - type: device.state.StartStop
+        device: Roberta - Cuisine
+        state: isRunning
+        is: true
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - MS Roberta - MaisonScope
+        on: true
+  # MS Roberta arrete -> MS OFF (etat seulement)
+  - starters:
+      - type: device.state.StartStop
+        device: Roberta - Cuisine
+        state: isRunning
+        is: false
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - MS Roberta - MaisonScope
+        on: false
+  # MS Luna en marche -> MS ON (etat seulement)
+  - starters:
+      - type: device.state.StartStop
+        device: Luna - Couloir
+        state: isRunning
+        is: true
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - MS Luna - MaisonScope
+        on: true
+  # MS Luna arrete -> MS OFF (etat seulement)
+  - starters:
+      - type: device.state.StartStop
+        device: Luna - Couloir
+        state: isRunning
+        is: false
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - MS Luna - MaisonScope
+        on: false
+  # MS Robot couloir en marche -> MS ON (etat seulement)
+  - starters:
+      - type: device.state.StartStop
+        device: couloir - Couloir
+        state: isRunning
+        is: true
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - MS Robot couloir - MaisonScope
+        on: true
+  # MS Robot couloir arrete -> MS OFF (etat seulement)
+  - starters:
+      - type: device.state.StartStop
+        device: couloir - Couloir
+        state: isRunning
+        is: false
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - MS Robot couloir - MaisonScope
+        on: false
+  # MS Sonnette en ligne en ligne -> MS ON (etat seulement)
+  - starters:
+      - type: device.state.Online
+        device: Porte d'entrée - Entrée
+        state: online
+        is: true
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - MS Sonnette en ligne - MaisonScope
+        on: true
+  # MS Sonnette en ligne hors ligne -> MS OFF (etat seulement)
+  - starters:
+      - type: device.state.Online
+        device: Porte d'entrée - Entrée
+        state: online
+        is: false
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - MS Sonnette en ligne - MaisonScope
+        on: false
+  # MS Camera devant en ligne en ligne -> MS ON (etat seulement)
+  - starters:
+      - type: device.state.Online
+        device: Devant - Allée
+        state: online
+        is: true
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - MS Camera devant en ligne - MaisonScope
+        on: true
+  # MS Camera devant en ligne hors ligne -> MS OFF (etat seulement)
+  - starters:
+      - type: device.state.Online
+        device: Devant - Allée
+        state: online
+        is: false
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - MS Camera devant en ligne - MaisonScope
+        on: false
+  # MS Enceinte salle de bain en ligne en ligne -> MS ON (etat seulement)
+  - starters:
+      - type: device.state.Online
+        device: Salle de bain - Salle de bain
+        state: online
+        is: true
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - MS Enceinte salle de bain en ligne - MaisonScope
+        on: true
+  # MS Enceinte salle de bain en ligne hors ligne -> MS OFF (etat seulement)
+  - starters:
+      - type: device.state.Online
+        device: Salle de bain - Salle de bain
+        state: online
+        is: false
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - MS Enceinte salle de bain en ligne - MaisonScope
+        on: false
