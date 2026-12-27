@@ -1,0 +1,9 @@
+.env
+.env.*
+!.env.example
+data.json
+*.tmp
+__pycache__/
+*.py[cod]
+etat-cloud-google.json
+*service-account*.json

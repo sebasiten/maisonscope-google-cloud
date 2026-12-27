@@ -1,0 +1,343 @@
+metadata:
+  name: MaisonScope miroirs cloud-to-cloud
+  description: Miroir reel <-> virtuel MS, anti-boucle par idempotence
+automations:
+  # MS Salle a manger reel ON -> MS ON
+  - starters:
+      - type: device.state.OnOff
+        device: Salle a manger - Cuisine
+        state: on
+        is: true
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - MS Salle a manger - MaisonScope
+        on: true
+  # MS Salle a manger reel OFF -> MS OFF
+  - starters:
+      - type: device.state.OnOff
+        device: Salle a manger - Cuisine
+        state: on
+        is: false
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - MS Salle a manger - MaisonScope
+        on: false
+  # MS Salle a manger MS ON -> reel ON
+  - starters:
+      - type: device.state.OnOff
+        device: MS Salle a manger - MaisonScope
+        state: on
+        is: true
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - Salle a manger - Cuisine
+        on: true
+  # MS Salle a manger MS OFF -> reel OFF
+  - starters:
+      - type: device.state.OnOff
+        device: MS Salle a manger - MaisonScope
+        state: on
+        is: false
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - Salle a manger - Cuisine
+        on: false
+  # MS Toilettes reel ON -> MS ON
+  - starters:
+      - type: device.state.OnOff
+        device: toilettes - Toilettes
+        state: on
+        is: true
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - MS Toilettes - MaisonScope
+        on: true
+  # MS Toilettes reel OFF -> MS OFF
+  - starters:
+      - type: device.state.OnOff
+        device: toilettes - Toilettes
+        state: on
+        is: false
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - MS Toilettes - MaisonScope
+        on: false
+  # MS Toilettes MS ON -> reel ON
+  - starters:
+      - type: device.state.OnOff
+        device: MS Toilettes - MaisonScope
+        state: on
+        is: true
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - toilettes - Toilettes
+        on: true
+  # MS Toilettes MS OFF -> reel OFF
+  - starters:
+      - type: device.state.OnOff
+        device: MS Toilettes - MaisonScope
+        state: on
+        is: false
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - toilettes - Toilettes
+        on: false
+  # MS Canape reel ON -> MS ON
+  - starters:
+      - type: device.state.OnOff
+        device: canapé - Salon
+        state: on
+        is: true
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - MS Canape - MaisonScope
+        on: true
+  # MS Canape reel OFF -> MS OFF
+  - starters:
+      - type: device.state.OnOff
+        device: canapé - Salon
+        state: on
+        is: false
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - MS Canape - MaisonScope
+        on: false
+  # MS Canape MS ON -> reel ON
+  - starters:
+      - type: device.state.OnOff
+        device: MS Canape - MaisonScope
+        state: on
+        is: true
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - canapé - Salon
+        on: true
+  # MS Canape MS OFF -> reel OFF
+  - starters:
+      - type: device.state.OnOff
+        device: MS Canape - MaisonScope
+        state: on
+        is: false
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - canapé - Salon
+        on: false
+  # MS Jardin reel ON -> MS ON
+  - starters:
+      - type: device.state.OnOff
+        device: Jardin - Jardin
+        state: on
+        is: true
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - MS Jardin - MaisonScope
+        on: true
+  # MS Jardin reel OFF -> MS OFF
+  - starters:
+      - type: device.state.OnOff
+        device: Jardin - Jardin
+        state: on
+        is: false
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - MS Jardin - MaisonScope
+        on: false
+  # MS Jardin MS ON -> reel ON
+  - starters:
+      - type: device.state.OnOff
+        device: MS Jardin - MaisonScope
+        state: on
+        is: true
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - Jardin - Jardin
+        on: true
+  # MS Jardin MS OFF -> reel OFF
+  - starters:
+      - type: device.state.OnOff
+        device: MS Jardin - MaisonScope
+        state: on
+        is: false
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - Jardin - Jardin
+        on: false
+  # MS Elisa tv reel ON -> MS ON
+  - starters:
+      - type: device.state.OnOff
+        device: Elisa tv - Salle de jeu
+        state: on
+        is: true
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - MS Elisa tv - MaisonScope
+        on: true
+  # MS Elisa tv reel OFF -> MS OFF
+  - starters:
+      - type: device.state.OnOff
+        device: Elisa tv - Salle de jeu
+        state: on
+        is: false
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - MS Elisa tv - MaisonScope
+        on: false
+  # MS Elisa tv MS ON -> reel ON
+  - starters:
+      - type: device.state.OnOff
+        device: MS Elisa tv - MaisonScope
+        state: on
+        is: true
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - Elisa tv - Salle de jeu
+        on: true
+  # MS Elisa tv MS OFF -> reel OFF
+  - starters:
+      - type: device.state.OnOff
+        device: MS Elisa tv - MaisonScope
+        state: on
+        is: false
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - Elisa tv - Salle de jeu
+        on: false
+  # MS Xbox salon reel ON -> MS ON
+  - starters:
+      - type: device.state.OnOff
+        device: xbox x - Salon
+        state: on
+        is: true
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - MS Xbox salon - MaisonScope
+        on: true
+  # MS Xbox salon reel OFF -> MS OFF
+  - starters:
+      - type: device.state.OnOff
+        device: xbox x - Salon
+        state: on
+        is: false
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - MS Xbox salon - MaisonScope
+        on: false
+  # MS Xbox salon MS ON -> reel ON
+  - starters:
+      - type: device.state.OnOff
+        device: MS Xbox salon - MaisonScope
+        state: on
+        is: true
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - xbox x - Salon
+        on: true
+  # MS Xbox salon MS OFF -> reel OFF
+  - starters:
+      - type: device.state.OnOff
+        device: MS Xbox salon - MaisonScope
+        state: on
+        is: false
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - xbox x - Salon
+        on: false
+  # MS Xbox jeu reel ON -> MS ON
+  - starters:
+      - type: device.state.OnOff
+        device: Xbox - Salle de jeu
+        state: on
+        is: true
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - MS Xbox jeu - MaisonScope
+        on: true
+  # MS Xbox jeu reel OFF -> MS OFF
+  - starters:
+      - type: device.state.OnOff
+        device: Xbox - Salle de jeu
+        state: on
+        is: false
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - MS Xbox jeu - MaisonScope
+        on: false
+  # MS Xbox jeu MS ON -> reel ON
+  - starters:
+      - type: device.state.OnOff
+        device: MS Xbox jeu - MaisonScope
+        state: on
+        is: true
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - Xbox - Salle de jeu
+        on: true
+  # MS Xbox jeu MS OFF -> reel OFF
+  - starters:
+      - type: device.state.OnOff
+        device: MS Xbox jeu - MaisonScope
+        state: on
+        is: false
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - Xbox - Salle de jeu
+        on: false
+  # Alarme armee -> lumieres coupees
+  - starters:
+      - type: device.state.OnOff
+        device: MS Alarme armee - MaisonScope
+        state: on
+        is: true
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - Salle a manger - Cuisine
+          - toilettes - Toilettes
+          - canapé - Salon
+          - Jardin - Jardin
+        on: false
+  # Mode nuit MaisonScope -> TV/Xbox/lumieres coupees (pas TV etage)
+  - starters:
+      - type: device.state.OnOff
+        device: MS Mode nuit - MaisonScope
+        state: on
+        is: true
+    actions:
+      - type: device.command.OnOff
+        devices:
+          - Salle a manger - Cuisine
+          - toilettes - Toilettes
+          - canapé - Salon
+          - Jardin - Jardin
+          - Elisa tv - Salle de jeu
+          - xbox x - Salon
+          - Xbox - Salle de jeu
+        on: false

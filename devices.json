@@ -1,0 +1,74 @@
+{
+  "appareils": [
+    {
+      "id": "ms-cuisine",
+      "nom": "MS Cuisine",
+      "reel": "Cuisine (interrupteur, a identifier)"
+    },
+    {
+      "id": "ms-salle-a-manger",
+      "nom": "MS Salle a manger",
+      "reel": "Salle a manger - Cuisine"
+    },
+    {
+      "id": "ms-toilettes",
+      "nom": "MS Toilettes",
+      "reel": "toilettes - Toilettes"
+    },
+    {
+      "id": "ms-canape",
+      "nom": "MS Canape",
+      "reel": "canapé - Salon"
+    },
+    {
+      "id": "ms-jardin",
+      "nom": "MS Jardin",
+      "reel": "Jardin - Jardin"
+    },
+    {
+      "id": "ms-elisa-tv",
+      "nom": "MS Elisa tv",
+      "reel": "Elisa tv - Salle de jeu"
+    },
+    {
+      "id": "ms-xbox-salon",
+      "nom": "MS Xbox salon",
+      "reel": "xbox x - Salon"
+    },
+    {
+      "id": "ms-xbox-jeu",
+      "nom": "MS Xbox jeu",
+      "reel": "Xbox - Salle de jeu"
+    },
+    {
+      "id": "ms-alarme-armee",
+      "nom": "MS Alarme armee",
+      "reel": null
+    },
+    {
+      "id": "ms-enfants-presents",
+      "nom": "MS Enfants presents",
+      "reel": null
+    },
+    {
+      "id": "ms-maison-occupee",
+      "nom": "MS Maison occupee",
+      "reel": null
+    },
+    {
+      "id": "ms-mode-nuit",
+      "nom": "MS Mode nuit",
+      "reel": null
+    },
+    {
+      "id": "ms-sonnette",
+      "nom": "MS Sonnette",
+      "reel": null
+    },
+    {
+      "id": "ms-ia-apprentissage",
+      "nom": "MS IA apprentissage",
+      "reel": null
+    }
+  ]
+}
