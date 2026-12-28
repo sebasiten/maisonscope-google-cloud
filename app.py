@@ -293,7 +293,10 @@ class Handler(BaseHTTPRequestHandler):
         GOOGLE_CONTACT.update(at=now(), intent=intent)
         body = inputs[0].get("payload") or {}
         if intent == "action.devices.SYNC":
-            will_report = bool(env("GOOGLE_SERVICE_ACCOUNT_JSON") or env("GOOGLE_SERVICE_ACCOUNT_FILE"))
+            # Report State assure par le PC MaisonScope (compte de service
+            # local, jamais sur Render) : toujours annoncer willReportState,
+            # sinon Google refuse les MS comme declencheurs de routines.
+            will_report = True
             return {"requestId": request_id, "payload": {
                 "agentUserId": env("MAISONSCOPE_AGENT_USER_ID", "maisonscope-maison"),
                 "devices": [{"id": d["id"], "type": "action.devices.types.SWITCH",
