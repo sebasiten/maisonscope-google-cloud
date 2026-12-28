@@ -1,0 +1,40 @@
+# Script Google Home : Internet Nathan / Alena
+# Prerequis : appareils MS Internet Nathan et MS Internet Alena
+# (pieces MaisonScope) apres reliaison MaisonScope.
+# Coupe = OFF, remets = ON.
+metadata:
+  name: Internet Nathan Alena coupe remets
+  description: Phrases vocales coupe/remets internet Nathan et Alena
+automations:
+  - starters:
+      - type: assistant.event.OkGoogle
+        eventData: query
+        is: coupe internet Nathan
+    actions:
+      - type: device.command.OnOff
+        devices: MS Internet Nathan - MaisonScope
+        on: false
+  - starters:
+      - type: assistant.event.OkGoogle
+        eventData: query
+        is: remets internet Nathan
+    actions:
+      - type: device.command.OnOff
+        devices: MS Internet Nathan - MaisonScope
+        on: true
+  - starters:
+      - type: assistant.event.OkGoogle
+        eventData: query
+        is: coupe internet Alena
+    actions:
+      - type: device.command.OnOff
+        devices: MS Internet Alena - MaisonScope
+        on: false
+  - starters:
+      - type: assistant.event.OkGoogle
+        eventData: query
+        is: remets internet Alena
+    actions:
+      - type: device.command.OnOff
+        devices: MS Internet Alena - MaisonScope
+        on: true
