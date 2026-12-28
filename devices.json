@@ -377,6 +377,13 @@
       "reel": null,
       "type": "switch",
       "regle": "commande-vocale-internet-coupe-off-remets-on"
+    },
+    {
+      "id": "ms-tamiser-lumieres",
+      "nom": "MS Tamiser lumieres",
+      "reel": null,
+      "type": "switch",
+      "regle": "tamiser-lumieres-salon-on-20-off-100-tv-xiaomi-salon"
     }
   ]
 }
