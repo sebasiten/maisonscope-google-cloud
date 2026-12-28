@@ -363,6 +363,20 @@
       "reel": "chaudiere - Garage",
       "type": "thermostat-commande",
       "regle": "commande-manuelle-app-uniquement-jamais-ia"
+    },
+    {
+      "id": "ms-internet-nathan",
+      "nom": "MS Internet Nathan",
+      "reel": null,
+      "type": "switch",
+      "regle": "commande-vocale-internet-coupe-off-remets-on"
+    },
+    {
+      "id": "ms-internet-alena",
+      "nom": "MS Internet Alena",
+      "reel": null,
+      "type": "switch",
+      "regle": "commande-vocale-internet-coupe-off-remets-on"
     }
   ]
 }
