@@ -321,6 +321,48 @@
       "reel": "Viktor - Chambre Viktor",
       "type": "thermometre-seuil",
       "regle": "etat-seulement-interdit-controle-annonce"
+    },
+    {
+      "id": "ms-chauffage-consigne-18",
+      "nom": "MS Chauffage consigne 18",
+      "reel": "chaudiere - Garage",
+      "type": "thermostat-commande",
+      "regle": "commande-manuelle-app-uniquement-jamais-ia"
+    },
+    {
+      "id": "ms-chauffage-consigne-19",
+      "nom": "MS Chauffage consigne 19",
+      "reel": "chaudiere - Garage",
+      "type": "thermostat-commande",
+      "regle": "commande-manuelle-app-uniquement-jamais-ia"
+    },
+    {
+      "id": "ms-chauffage-consigne-20",
+      "nom": "MS Chauffage consigne 20",
+      "reel": "chaudiere - Garage",
+      "type": "thermostat-commande",
+      "regle": "commande-manuelle-app-uniquement-jamais-ia"
+    },
+    {
+      "id": "ms-chauffage-consigne-21",
+      "nom": "MS Chauffage consigne 21",
+      "reel": "chaudiere - Garage",
+      "type": "thermostat-commande",
+      "regle": "commande-manuelle-app-uniquement-jamais-ia"
+    },
+    {
+      "id": "ms-chauffage-consigne-22",
+      "nom": "MS Chauffage consigne 22",
+      "reel": "chaudiere - Garage",
+      "type": "thermostat-commande",
+      "regle": "commande-manuelle-app-uniquement-jamais-ia"
+    },
+    {
+      "id": "ms-chauffage-consigne-23",
+      "nom": "MS Chauffage consigne 23",
+      "reel": "chaudiere - Garage",
+      "type": "thermostat-commande",
+      "regle": "commande-manuelle-app-uniquement-jamais-ia"
     }
   ]
 }

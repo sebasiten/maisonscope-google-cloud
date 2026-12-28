@@ -3,7 +3,6 @@ services:
     name: maisonscope-google
     env: docker
     plan: free
-    region: frankfurt
     envVars:
       - key: GOOGLE_OAUTH_CLIENT_ID
         sync: false
@@ -15,5 +14,8 @@ services:
         sync: false
       - key: MAISONSCOPE_DATA_FILE
         value: /tmp/data.json
+      # Jetons OAuth signes stateless : incrementer pour revoquer toutes les liaisons.
+      - key: MAISONSCOPE_TOKEN_EPOCH
+        value: "1"
       - key: GOOGLE_SERVICE_ACCOUNT_JSON
         sync: false

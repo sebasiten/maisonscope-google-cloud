@@ -5,6 +5,14 @@ Google -> /fulfillment (OAuth bearer) -> virtual switches
 MaisonScope PC -> /api/etat (separate bearer) -> state + HomeGraph Report State
 Google routines mirror real devices <-> MS virtual switches.
 Stdlib only for core; google-auth optional for Report State.
+
+Persistance Render gratuit (28/12/2026) : le disque est ephemere
+(/tmp/data.json perdu au redemarrage/reveil/redeploiement). Les jetons
+OAuth sont donc STATELESS et signes HMAC avec les secrets d'environnement
+Render (persistants) : un redemarrage ne casse plus la liaison Google,
+aucune reliaison repetitive. Seuls les etats MS sont ephemeres ; l'agent
+PC les restaure apres changement de bootId. Revocation globale :
+incrementer MAISONSCOPE_TOKEN_EPOCH dans Render.
 """
 import base64, hashlib, hmac, html, json, os, secrets, threading, time, urllib.request, uuid
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -23,6 +31,41 @@ def env(name, default=""):
 def now(): return int(time.time())
 def digest(v): return hashlib.sha256(v.encode()).hexdigest()
 def token(): return secrets.token_urlsafe(48)
+
+BOOT_ID = uuid.uuid4().hex[:12]
+BOOT_AT = now()
+# Dernier contact Google vu depuis ce demarrage (memoire seulement).
+GOOGLE_CONTACT = {"at": 0, "intent": ""}
+
+def _signing_key():
+    # Secrets d'environnement Render : persistants, jamais dans le depot.
+    material = "|".join((env("GOOGLE_OAUTH_CLIENT_SECRET"), env("MAISONSCOPE_API_TOKEN"),
+                         env("MAISONSCOPE_LINK_PASSWORD"), env("MAISONSCOPE_TOKEN_EPOCH", "1")))
+    return hashlib.sha256(("maisonscope-oauth-v1|" + material).encode()).digest()
+
+def _b64(raw): return base64.urlsafe_b64encode(raw).decode().rstrip("=")
+def _unb64(text): return base64.urlsafe_b64decode(text + "=" * (-len(text) % 4))
+
+def issue_token(kind, ttl, **extra):
+    payload = {"typ": kind, "iat": now(), "exp": now() + ttl, "jti": secrets.token_urlsafe(12),
+               "sub": env("MAISONSCOPE_AGENT_USER_ID", "maisonscope-maison"), **extra}
+    body = _b64(json.dumps(payload, separators=(",", ":")).encode())
+    sig = _b64(hmac.new(_signing_key(), body.encode(), hashlib.sha256).digest())
+    return f"v1.{body}.{sig}"
+
+def verify_token(value, kind):
+    """Retourne le payload si signature + type + expiration OK, sinon None.
+    Aucun stockage requis : survit a la perte de /tmp/data.json."""
+    try:
+        version, body, sig = (value or "").split(".")
+        if version != "v1": return None
+        expected = _b64(hmac.new(_signing_key(), body.encode(), hashlib.sha256).digest())
+        if not hmac.compare_digest(sig, expected): return None
+        payload = json.loads(_unb64(body))
+        if payload.get("typ") != kind or int(payload.get("exp", 0)) <= now(): return None
+        return payload
+    except Exception:
+        return None
 
 def load():
     if DATA_FILE.exists():
@@ -113,6 +156,8 @@ class Handler(BaseHTTPRequestHandler):
     def google_ok(self):
         t = self.bearer()
         if not t: return False
+        if verify_token(t, "access"): return True
+        # Compatibilite : anciens jetons stockes (avant 28/12/2026).
         with LOCK:
             data = load(); prune(data); ok = digest(t) in data["access"]; save(data); return ok
     def maisonscope_ok(self):
@@ -132,6 +177,8 @@ class Handler(BaseHTTPRequestHandler):
         u = urlparse(self.path); q = {k: v[0] for k, v in parse_qs(u.query).items()}
         if u.path in ("/", "/health"):
             return self.send_json({"ok": True, "service": "maisonscope-cloud-to-cloud", "devices": len(DEVICES),
+                                   "version": "persistance-stateless-20261228", "bootId": BOOT_ID, "bootAt": BOOT_AT,
+                                   "lastGoogleContactAt": GOOGLE_CONTACT["at"],
                                    "reportStateConfigured": bool(env("GOOGLE_SERVICE_ACCOUNT_JSON") or env("GOOGLE_SERVICE_ACCOUNT_FILE"))})
         if u.path == "/oauth/authorize":
             if q.get("response_type") != "code" or not hmac.compare_digest(q.get("client_id", ""), env("GOOGLE_OAUTH_CLIENT_ID")):
@@ -153,7 +200,17 @@ class Handler(BaseHTTPRequestHandler):
         if u.path == "/api/etat":
             if not self.maisonscope_ok(): return self.send_json({"error": "unauthorized"}, 401)
             with LOCK: data = load()
-            return self.send_json({"ok": True, "linked": data.get("linked", False), "states": data["states"], "events": data.get("events", [])[-100:]})
+            # linked = contact Google vu depuis ce demarrage OU liaison
+            # enregistree. Apres un redemarrage Render, linked peut etre
+            # false alors que la liaison Google est toujours valide
+            # (jeton signe) : ne jamais bloquer les commandes PC dessus.
+            return self.send_json({"ok": True, "linked": bool(data.get("linked") or GOOGLE_CONTACT["at"]),
+                                   "linkedSeenSinceBoot": bool(GOOGLE_CONTACT["at"]),
+                                   "lastGoogleContactAt": GOOGLE_CONTACT["at"],
+                                   "lastGoogleIntent": GOOGLE_CONTACT["intent"],
+                                   "bootId": BOOT_ID, "bootAt": BOOT_AT,
+                                   "reportStateConfigured": bool(env("GOOGLE_SERVICE_ACCOUNT_JSON") or env("GOOGLE_SERVICE_ACCOUNT_FILE")),
+                                   "states": data["states"], "events": data.get("events", [])[-100:]})
         return self.send_json({"error": "not_found"}, 404)
 
     def do_POST(self):
@@ -167,11 +224,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send_json({"error": "invalid_redirect_uri"}, 400)
             if not env("MAISONSCOPE_LINK_PASSWORD") or not hmac.compare_digest(form.get("password", ""), env("MAISONSCOPE_LINK_PASSWORD")):
                 return self.send_json({"error": "access_denied"}, 403)
-            code = token()
-            with LOCK:
-                data = load(); prune(data)
-                data["codes"][digest(code)] = {"expiresAt": now() + 600, "redirectUri": form["redirect_uri"]}
-                save(data)
+            code = issue_token("code", 600, redirectUri=form["redirect_uri"])
             params = {"code": code}
             if form.get("state"): params["state"] = form["state"]
             self.send_response(302); self.send_header("Location", form["redirect_uri"] + "?" + urlencode(params)); self.end_headers(); return
@@ -179,22 +232,34 @@ class Handler(BaseHTTPRequestHandler):
             form = parse_qs(raw.decode())
             if not self.client_creds(form): return self.send_json({"error": "invalid_client"}, 401)
             grant = form.get("grant_type", [""])[0]
-            with LOCK:
-                data = load(); prune(data)
-                if grant == "authorization_code":
-                    code = form.get("code", [""])[0]; rec = data["codes"].pop(digest(code), None)
+            if grant == "authorization_code":
+                payload = verify_token(form.get("code", [""])[0], "code")
+                if not payload or payload.get("redirectUri") != form.get("redirect_uri", [""])[0]:
+                    # Compatibilite : ancien code stocke.
+                    with LOCK:
+                        data = load(); prune(data)
+                        rec = data["codes"].pop(digest(form.get("code", [""])[0]), None); save(data)
                     if not rec or rec.get("redirectUri") != form.get("redirect_uri", [""])[0]:
-                        save(data); return self.send_json({"error": "invalid_grant"}, 400)
-                elif grant == "refresh_token":
-                    old = form.get("refresh_token", [""])[0]
-                    if digest(old) not in data["refresh"]: save(data); return self.send_json({"error": "invalid_grant"}, 400)
-                    del data["refresh"][digest(old)]  # rotation
-                else:
-                    return self.send_json({"error": "unsupported_grant_type"}, 400)
-                access, refresh = token(), token()
-                data["access"][digest(access)] = {"expiresAt": now() + 3600}
-                data["refresh"][digest(refresh)] = {"expiresAt": now() + 90 * 86400}
-                data["linked"] = True; save(data)
+                        return self.send_json({"error": "invalid_grant"}, 400)
+            elif grant == "refresh_token":
+                old = form.get("refresh_token", [""])[0]
+                if not verify_token(old, "refresh"):
+                    # Compatibilite : ancien refresh stocke (perdu si disque efface).
+                    with LOCK:
+                        data = load(); prune(data)
+                        known = digest(old) in data["refresh"]
+                        if known: del data["refresh"][digest(old)]
+                        save(data)
+                    if not known: return self.send_json({"error": "invalid_grant"}, 400)
+            else:
+                return self.send_json({"error": "unsupported_grant_type"}, 400)
+            # Jetons signes stateless : valables apres redemarrage Render.
+            # Refresh renouvele a chaque usage (180 jours glissants).
+            access = issue_token("access", 3600)
+            refresh = issue_token("refresh", 180 * 86400)
+            GOOGLE_CONTACT.update(at=now(), intent="oauth-" + grant)
+            with LOCK:
+                data = load(); data["linked"] = True; save(data)
             return self.send_json({"token_type": "Bearer", "access_token": access, "refresh_token": refresh, "expires_in": 3600})
         if u.path == "/api/etat":
             if not self.maisonscope_ok(): return self.send_json({"error": "unauthorized"}, 401)
@@ -225,6 +290,7 @@ class Handler(BaseHTTPRequestHandler):
         request_id = payload.get("requestId", str(uuid.uuid4()))
         inputs = payload.get("inputs") or [{}]
         intent = inputs[0].get("intent", "")
+        GOOGLE_CONTACT.update(at=now(), intent=intent)
         body = inputs[0].get("payload") or {}
         if intent == "action.devices.SYNC":
             will_report = bool(env("GOOGLE_SERVICE_ACCOUNT_JSON") or env("GOOGLE_SERVICE_ACCOUNT_FILE"))
@@ -234,8 +300,8 @@ class Handler(BaseHTTPRequestHandler):
                              "traits": ["action.devices.traits.OnOff"],
                              "name": {"name": d["nom"], "defaultNames": [d["nom"]], "nicknames": [d["nom"]]},
                              "willReportState": will_report, "roomHint": "MaisonScope",
-                             "deviceInfo": {"manufacturer": "MaisonScope", "model": "virtual-switch-v1", "hwVersion": "1", "swVersion": "1"},
-                             "customData": {"reel": d.get("reel")}} for d in DEVICES]}}
+                             "deviceInfo": {"manufacturer": "MaisonScope", "model": "virtual-switch-v1", "hwVersion": "1", "swVersion": "1"}}
+                            for d in DEVICES]}}
         if intent == "action.devices.QUERY":
             with LOCK: data = load()
             devices = {}
@@ -263,6 +329,9 @@ class Handler(BaseHTTPRequestHandler):
                 save(data)
             return {"requestId": request_id, "payload": {"commands": results}}
         if intent == "action.devices.DISCONNECT":
+            # Jetons stateless : revoquer vraiment = incrementer
+            # MAISONSCOPE_TOKEN_EPOCH dans Render (invalide toutes les signatures).
+            GOOGLE_CONTACT.update(at=0, intent="")
             with LOCK:
                 data = load(); data["access"] = {}; data["refresh"] = {}; data["codes"] = {}; data["linked"] = False; save(data)
             return {"requestId": request_id, "payload": {}}
